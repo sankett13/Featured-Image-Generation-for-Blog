@@ -32,11 +32,16 @@ def generate_image(request):
             print(f"Generating image for: {individual_title}")
             
             prompt = (f"""Generate a high-quality, visually appealing featured image for a blog post titled "{individual_title}".
-                      Do not include any text in the image. The image should be relevant to the title and engaging for readers.
-                      just use Graphics/Illustrations/Abstract art, avoid using real-life images or photographs.
-                      use icons, vectors highly relevant to the {individual_title}.
-                      background should be simple white and not much cluttered and icons/vectors should be of purple,blue and green color scheme.
-                      and the final image should be simple,minimalistic and professional""")
+
+Do not include any text in the image.
+The image should clearly and descriptively represent the main concept or theme of the title through visual metaphors, icons, or symbolic illustrations.
+Use graphics, vector-style illustrations, or abstract conceptual art — avoid real-life photos.
+Include elements that visually convey the topic, for example: relevant symbols, tools, technology icons, workflows, or human/abstract figures in action (if applicable).
+Maintain a clean white background with minimal clutter.
+Use a consistent color palette of purple, blue, and green tones for the main icons or illustrations.
+The final image should look simple, minimalistic, professional, and contextually descriptive — making it easy for viewers to understand what the blog post is about at a glance.
+The middle icon should be extremely relevant to the main keyword of the topic, ex: if the topic is "Top 10 AI Tools for SEO", keyword is SEO
+""")
                       
 
             response = client.models.generate_content(
