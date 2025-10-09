@@ -22,16 +22,17 @@ def generate_image(request):
     if request.method == 'POST':
         body = json.loads(request.body)
         title = body.get('title')
+        category = body.get('category')
         print("Title received:", title)
+        print("Category received:", category)
 
         # Split titles by comma and strip whitespace
         titles = [t.strip() for t in title.split(',')]
         generated_images = []
-
+        
         for individual_title in titles:
             print(f"Generating image for: {individual_title}")
-            
-            prompt = (f"""Generate a high-quality, visually appealing featured image for a blog post titled "{individual_title}".
+            transformik_prompt = (f"""Generate a high-quality, visually appealing featured image for a blog post titled "{individual_title}".
 
 Do not include any text in the image.
 The image should clearly and descriptively represent the main concept or theme of the title through visual metaphors, icons, or symbolic illustrations.
@@ -40,9 +41,13 @@ Include elements that visually convey the topic, for example: relevant symbols, 
 Maintain a clean white background with minimal clutter.
 Use a consistent color palette of purple, blue, and green tones for the main icons or illustrations.
 The final image should look simple, minimalistic, professional, and contextually descriptive — making it easy for viewers to understand what the blog post is about at a glance.
-The middle icon should be extremely relevant to the main keyword of the topic, ex: if the topic is "Top 10 AI Tools for SEO", keyword is SEO
-""")
-                      
+The middle icon should be extremely relevant to the main keyword of the topic, ex: if the topic is "Top 10 AI Tools for SEO", keyword is SEO""")
+            
+            optimence_prompt = (f"""A minimalist, flat-design illustration in a limited color palette for a blog post titled '{individual_title}'. The image should visually represent the core theme of the title, using digital elements like web browsers, charts, or UI components, combined with abstract symbols or objects. Emphasize clean lines, subtle textures, and a modern, slightly pixelated aesthetic. The background should be a solid, complementary color. The overall feeling should be approachable and informative.Do not use any text in the image.""")
+            if category == "Optimence":
+                prompt = optimence_prompt
+            else:
+                prompt = transformik_prompt
 
             response = client.models.generate_content(
                model="gemini-2.5-flash-image",
